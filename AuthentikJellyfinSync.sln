@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthentikJellyfinSync", "src\AuthentikJellyfinSync\AuthentikJellyfinSync.csproj", "{4ABF6FED-D344-4224-ADE9-09FD5F35C7B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthentikJellyfinSync.Tests", "tests\AuthentikJellyfinSync.Tests\AuthentikJellyfinSync.Tests.csproj", "{69DE5B44-0DC7-4CC7-903C-4775FE1357C2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4ABF6FED-D344-4224-ADE9-09FD5F35C7B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4ABF6FED-D344-4224-ADE9-09FD5F35C7B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4ABF6FED-D344-4224-ADE9-09FD5F35C7B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4ABF6FED-D344-4224-ADE9-09FD5F35C7B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69DE5B44-0DC7-4CC7-903C-4775FE1357C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69DE5B44-0DC7-4CC7-903C-4775FE1357C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69DE5B44-0DC7-4CC7-903C-4775FE1357C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69DE5B44-0DC7-4CC7-903C-4775FE1357C2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,12 @@
+# Example File for the docker-compose.override.yml for the Authentik-Stack.
+# 1. Clone the Repo into vendor/jellyfin-sync/
+# 2. Copy the Service below into the docker-compose.override.yml
+# 3. Create jellyfin-sync.env like the .env.example
+services:
+  jellyfin-sync:
+    build: ./vendor/jellyfin-sync
+    container_name: jellyfin-sync
+    restart: unless-stopped
+    env_file: jellyfin-sync.env
+    depends_on:
+      - server
