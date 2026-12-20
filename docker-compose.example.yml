@@ -4,7 +4,7 @@
 # 3. Create jellyfin-sync.env like the .env.example
 services:
   jellyfin-sync:
-    build: ./vendor/jellyfin-sync
+    build: ./vendor/jellyfin-sync/authentik-jellyfin-sync
     container_name: jellyfin-sync
     restart: unless-stopped
     env_file: jellyfin-sync.env
