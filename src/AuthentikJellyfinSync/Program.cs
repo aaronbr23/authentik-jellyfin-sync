@@ -27,6 +27,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
         app.MapGet("/debug/jellyfin-users", GetJellyfinUsers);
+        app.MapGet("debug/jellyfin-users/{id}", GetUserByIdAsync);
 }
 
 app.MapGet("/health", () => Results.Ok(new {status = "ok"}));
@@ -47,3 +48,8 @@ static async Task<IReadOnlyList<JellyfinUser>> GetJellyfinUsers(IJellyfinClient 
 {
         return await client.GetUsersAsync();
 }
+
+static async Task<JellyfinUser> GetUserByIdAsync(IJellyfinClient client, string id, CancellationToken ct)
+{
+        return await client.GetUserByIdAsync(id);
+} 

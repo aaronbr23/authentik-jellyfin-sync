@@ -2,14 +2,16 @@ namespace AuthentikJellyfinSync.Clients;
 
 public class JellyfinClient(HttpClient http) :  IJellyfinClient
 {
-    Task<IReadOnlyList<JellyfinUser>> IJellyfinClient.GetUsersAsync()
+    async Task<IReadOnlyList<JellyfinUser>> IJellyfinClient.GetUsersAsync()
     {
-        throw new NotImplementedException();
+        List<JellyfinUser>? users = await http.GetFromJsonAsync<List<JellyfinUser>>("Users");
+        return users ?? [];
     }
 
-    Task<JellyfinUser?> IJellyfinClient.GetUserByIdAsync(string id)
+    async Task<JellyfinUser?> IJellyfinClient.GetUserByIdAsync(string id)
     {
-        throw new NotImplementedException();
+        JellyfinUser? user = await http.GetFromJsonAsync<JellyfinUser>($"Users/{id}");
+        return user ?? null;
     }
 
     Task<JellyfinUser> IJellyfinClient.CreateUserAsync(string name)
