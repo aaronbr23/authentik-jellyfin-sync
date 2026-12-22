@@ -1,4 +1,7 @@
+using AuthentikJellyfinSync.Clients;
 using AuthentikJellyfinSync.Config;
+using System.Net.Http.Headers;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,10 +20,30 @@ builder.Services.AddOptions<SecurityOptions>()
         .ValidateDataAnnotations()
         .ValidateOnStart();
 
+builder.Services.AddHttpClient<IJellyfinClient, JellyfinClient>(ConfigureJellyfinClient);
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+        app.MapGet("/debug/jellyfin-users", GetJellyfinUsers);
+}
 
 app.MapGet("/health", () => Results.Ok(new {status = "ok"}));
 
 
 app.Run();
+
+static void ConfigureJellyfinClient(IServiceProvider services, HttpClient http)
+{
+        JellyfinOptions options = services.GetRequiredService<IOptions<JellyfinOptions>>().Value;
+
+        http.BaseAddress = new Uri(options.BaseUrl.TrimEnd('/') + "/");
+        http.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("MediaBrowser", $"Token=\"{options.ApiKey}\"");
+}
+
+static async Task<IReadOnlyList<JellyfinUser>> GetJellyfinUsers(IJellyfinClient client, CancellationToken ct)
+{
+        return await client.GetUsersAsync();
+}
