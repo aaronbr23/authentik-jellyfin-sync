@@ -1,3 +1,5 @@
+using AuthentikJellyfinSync.Helpers;
+
 namespace AuthentikJellyfinSync.Clients;
 
 public class JellyfinClient(HttpClient http) :  IJellyfinClient
@@ -14,9 +16,24 @@ public class JellyfinClient(HttpClient http) :  IJellyfinClient
         return user ?? null;
     }
 
-    Task<JellyfinUser> IJellyfinClient.CreateUserAsync(string name)
+    async Task<JellyfinUser> IJellyfinClient.CreateUserAsync(string name)
     {
-        throw new NotImplementedException();
+        string password = PasswordGenerator.Generate();
+
+        var body = new {Name = name, Password = password};
+        JsonContent bodyContent = JsonContent.Create(body);
+
+        HttpResponseMessage response = await http.PostAsync("Users/New", bodyContent);
+        response.EnsureSuccessStatusCode();
+        
+        JellyfinUser? newUser = await response.Content.ReadFromJsonAsync<JellyfinUser>();
+
+        if (newUser == null)
+        {
+            throw new Exception("Failed to create Jellyfin User");
+        }
+        
+        return newUser;
     }
     
     Task IJellyfinClient.DisableUserAsync(string id)
