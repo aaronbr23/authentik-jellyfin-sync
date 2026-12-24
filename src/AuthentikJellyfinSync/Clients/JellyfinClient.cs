@@ -41,9 +41,19 @@ public class JellyfinClient(HttpClient http) :  IJellyfinClient
         throw new NotImplementedException();
     }
     
-    Task IJellyfinClient.RenameUserAsync(string id, string newName)
+    async Task IJellyfinClient.RenameUserAsync(string id, string newName)
     {
-        throw new NotImplementedException();
+        JellyfinUser? user = await http.GetFromJsonAsync<JellyfinUser>($"Users/{id}");
+        
+        if (user == null)
+        {
+            throw new Exception("No existing user with the given id found.");
+        }
+
+        user.Name = newName;
+        
+        HttpResponseMessage response = await http.PostAsJsonAsync($"Users?userId={id}", user);
+        response.EnsureSuccessStatusCode();
     }
     
     async Task IJellyfinClient.SetPasswordAsync(string id, string newPassword)
