@@ -46,9 +46,15 @@ public class JellyfinClient(HttpClient http) :  IJellyfinClient
         throw new NotImplementedException();
     }
     
-    Task IJellyfinClient.SetPasswordAsync(string id, string newPassword)
+    async Task IJellyfinClient.SetPasswordAsync(string id, string newPassword)
     {
-        throw new NotImplementedException();
+        ArgumentException.ThrowIfNullOrEmpty(newPassword);
+        
+        object body = new { NewPw = newPassword };
+        
+        HttpResponseMessage response = await http.PostAsJsonAsync("$Users/Password?userId={id}", body);
+        
+        response.EnsureSuccessStatusCode();
     }
 
     Task IJellyfinClient.EnableUserAsync(string id)
