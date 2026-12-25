@@ -36,9 +36,20 @@ public class JellyfinClient(HttpClient http) :  IJellyfinClient
         return newUser;
     }
     
-    Task IJellyfinClient.DisableUserAsync(string id)
+    async Task IJellyfinClient.DisableUserAsync(string id)
     {
-        throw new NotImplementedException();
+        JellyfinUser? user = await http.GetFromJsonAsync<JellyfinUser>($"Users/{id}");
+
+        if (user == null)
+        {
+            throw new Exception("No existing user with the given id found.");
+        }
+
+        user.Policy.IsDisabled = true;
+        
+        HttpResponseMessage response = await http.PostAsJsonAsync($"Users/{id}/Policy", user.Policy);
+        
+        response.EnsureSuccessStatusCode();
     }
     
     async Task IJellyfinClient.RenameUserAsync(string id, string newName)
