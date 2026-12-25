@@ -31,7 +31,8 @@ if (app.Environment.IsDevelopment())
         app.MapPost("/debug/jellyfin-users", CreateUserAsync);
         app.MapPost("debug/jellyfin-users/{id}/password", SetPasswordAsync);
         app.MapPost("debug/jellyfin-users/{id}/{newName}", RenameUserAsync);
-        app.MapGet("debug/jellyfin-users/policies/{id}", DisableUserAsync);
+        app.MapGet("debug/jellyfin-users/policies/disable/{id}", DisableUserAsync);
+        app.MapGet("debug/jellyfin-users/policies/enable/{id}", EnableUserAsync);
 }
 
 app.MapGet("/health", () => Results.Ok(new {status = "ok"}));
@@ -76,4 +77,9 @@ static async Task RenameUserAsync(IJellyfinClient client, string id, string newN
 static async Task DisableUserAsync(IJellyfinClient client, string id)
 {
         await client.DisableUserAsync(id);
+}
+
+static async Task EnableUserAsync(IJellyfinClient client, string id)
+{
+        await client.EnableUserAsync(id);
 }

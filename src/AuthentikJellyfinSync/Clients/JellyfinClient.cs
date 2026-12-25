@@ -78,8 +78,17 @@ public class JellyfinClient(HttpClient http) :  IJellyfinClient
         response.EnsureSuccessStatusCode();
     }
 
-    Task IJellyfinClient.EnableUserAsync(string id)
+    async Task IJellyfinClient.EnableUserAsync(string id)
     {
-        throw new NotImplementedException();
+        JellyfinUser? user = await http.GetFromJsonAsync<JellyfinUser>($"Users/{id}");
+
+        if (user == null)
+        {
+            throw new Exception("No existing user with the given id found");
+        }
+        
+        user.Policy.IsDisabled = false;
+        
+        HttpResponseMessage response = await http.PostAsJsonAsync($"Users/{id}/Policy", user.Policy); 
     }
 }
