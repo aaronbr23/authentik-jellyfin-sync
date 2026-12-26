@@ -73,7 +73,7 @@ public class JellyfinClient(HttpClient http) :  IJellyfinClient
         
         object body = new { NewPw = newPassword };
         
-        HttpResponseMessage response = await http.PostAsJsonAsync("$Users/Password?userId={id}", body);
+        HttpResponseMessage response = await http.PostAsJsonAsync($"Users/Password?userId={id}", body);
         
         response.EnsureSuccessStatusCode();
     }
@@ -90,5 +90,7 @@ public class JellyfinClient(HttpClient http) :  IJellyfinClient
         user.Policy.IsDisabled = false;
         
         HttpResponseMessage response = await http.PostAsJsonAsync($"Users/{id}/Policy", user.Policy); 
+        
+        response.EnsureSuccessStatusCode();
     }
 }
