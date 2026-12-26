@@ -1,9 +1,15 @@
 using AuthentikJellyfinSync.Clients;
 using AuthentikJellyfinSync.Config;
 using System.Net.Http.Headers;
+using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+
+static void ConfigureResilience(HttpStandardResilienceOptions options)
+{
+        options.Retry.DisableFor(HttpMethod.Post);
+}
 
 builder.Services.AddOptions<JellyfinOptions>()
         .Bind(builder.Configuration.GetSection(JellyfinOptions.SectionsName))
@@ -20,7 +26,9 @@ builder.Services.AddOptions<SecurityOptions>()
         .ValidateDataAnnotations()
         .ValidateOnStart();
 
-builder.Services.AddHttpClient<IJellyfinClient, JellyfinClient>(ConfigureJellyfinClient);
+builder.Services
+        .AddHttpClient<IJellyfinClient, JellyfinClient>(ConfigureJellyfinClient)
+        .AddStandardResilienceHandler(ConfigureResilience);
 
 var app = builder.Build();
 
