@@ -26,4 +26,42 @@ public class JellyfinClientTest
 
         Assert.Equal("aaron", users[0].Name);
     }
+
+    [Fact]
+    public async Task GetUserByIdAsync_ReturnsUserAaron()
+    {
+        FakeHttpMessageHandler handler = new FakeHttpMessageHandler();
+
+        handler.ResponseBody = """
+                               {
+                                   "Name": "aaron",
+                                   "ServerId": "66e15435654c46522373823hdd723ebd",
+                                   "Id": "563f76c7f3da4ad1b0dadshajldbsad7e279qwnjdd2c",
+                                   "PrimaryImageTag": "3408365412c1d5adba4905165bb04574",
+                                   "HasPassword": true,
+                                   "HasConfiguredPassword": true,
+                                   "HasConfiguredEasyPassword": false,
+                                   "EnableAutoLogin": false,
+                                   "LastLoginDate": "2026-12-25T10:05:55.7560619Z",
+                                   "LastActivityDate": "2026-12-27T21:54:24.5938927Z"
+                               }
+                               """;
+        HttpClient http = new HttpClient(handler);
+
+        http.BaseAddress = new Uri("http://jellyfin.test/");
+
+        IJellyfinClient client = new JellyfinClient(http);
+
+        string testId = "563f76c7f3da4ad1b0dadshajldbsad7e279qwnjdd2c";
+
+        JellyfinUser? user = await client.GetUserByIdAsync(testId);
+
+        Assert.NotNull(user);
+        
+        Assert.Equal("aaron", user.Name);
+
+        string requestUrl = handler.LastRequest!.RequestUri!.ToString();
+        
+        Assert.Equal(requestUrl, $"{http.BaseAddress}Users/{testId}");
+    }
 }
