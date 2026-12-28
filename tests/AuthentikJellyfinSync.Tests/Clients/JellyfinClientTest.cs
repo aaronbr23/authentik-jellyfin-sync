@@ -182,4 +182,32 @@ public class JellyfinClientTest
                         "isDisabled":true
                         """, requestBody, StringComparison.OrdinalIgnoreCase);
     }
+    
+    [Fact]
+    public async Task EnableUserAsync_SendsIsDisabledFalse()
+    {
+        FakeHttpMessageHandler handler = new FakeHttpMessageHandler();
+
+        handler.ResponseBody = """
+                               {"Id": "563f76c7f3da4ad1b0dadshajldbsad7e279qwnjdd2c", "Name": "aaron", "Policy": {"IsDisabled": true}}
+                               """;
+
+        HttpClient http = new HttpClient(handler);
+
+        http.BaseAddress = new Uri("http://jellyfin.test/");
+
+        IJellyfinClient client = new JellyfinClient(http);
+
+        string testId = "563f76c7f3da4ad1b0dadshajldbsad7e279qwnjdd2c";
+
+        await client.EnableUserAsync(testId);
+
+        string requestUrl = handler.LastRequest!.RequestUri!.ToString();
+        Assert.Equal($"{http.BaseAddress}Users/{testId}/Policy", requestUrl);
+
+        string requestBody = handler.LastRequestBody!;
+        Assert.Contains("""
+                        "isDisabled":false
+                        """, requestBody, StringComparison.OrdinalIgnoreCase);
+    }
 }
