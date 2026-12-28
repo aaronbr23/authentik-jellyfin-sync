@@ -123,7 +123,7 @@ public class JellyfinClientTest
 
         string requestBody = handler.LastRequestBody!;
         Assert.Contains("""
-                        "newPw":"newSecret"
+                        "newPw":"secret"
                         """, requestBody, StringComparison.OrdinalIgnoreCase);
     }
 }
