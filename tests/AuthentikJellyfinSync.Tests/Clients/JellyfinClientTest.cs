@@ -116,14 +116,14 @@ public class JellyfinClientTest
 
         IJellyfinClient client = new JellyfinClient(http);
 
-        await client.SetPasswordAsync("abc", "geheim");
+        await client.SetPasswordAsync("abc", "secret");
 
         string requestUrl = handler.LastRequest!.RequestUri!.ToString();
         Assert.Equal($"{http.BaseAddress}Users/Password?userId=abc", requestUrl);
 
         string requestBody = handler.LastRequestBody!;
         Assert.Contains("""
-                        "newPw":"geheim"
+                        "newPw":"newSecret"
                         """, requestBody, StringComparison.OrdinalIgnoreCase);
     }
 }
