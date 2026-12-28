@@ -104,4 +104,26 @@ public class JellyfinClientTest
                        "name":"Testuser"
                        """, requestBody);
     }
+    
+    [Fact]
+    public async Task SetPasswordAsync_SendsNewPassword()
+    {
+        FakeHttpMessageHandler handler = new FakeHttpMessageHandler();
+
+        HttpClient http = new HttpClient(handler);
+
+        http.BaseAddress = new Uri("http://jellyfin.test/");
+
+        IJellyfinClient client = new JellyfinClient(http);
+
+        await client.SetPasswordAsync("abc", "geheim");
+
+        string requestUrl = handler.LastRequest!.RequestUri!.ToString();
+        Assert.Equal($"{http.BaseAddress}Users/Password?userId=abc", requestUrl);
+
+        string requestBody = handler.LastRequestBody!;
+        Assert.Contains("""
+                        "newPw":"geheim"
+                        """, requestBody, StringComparison.OrdinalIgnoreCase);
+    }
 }
