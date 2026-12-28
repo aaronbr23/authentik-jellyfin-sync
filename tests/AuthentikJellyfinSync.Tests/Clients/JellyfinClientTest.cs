@@ -126,4 +126,33 @@ public class JellyfinClientTest
                         "newPw":"secret"
                         """, requestBody, StringComparison.OrdinalIgnoreCase);
     }
+    
+    [Fact]
+    public async Task RenameUserAsync_SendsNewName()
+    {
+        FakeHttpMessageHandler handler = new FakeHttpMessageHandler();
+
+        handler.ResponseBody = """
+                               {"Id": "563f76c7f3da4ad1b0dadshajldbsad7e279qwnjdd2c", "Name": "aaron"}
+                               """;
+
+        HttpClient http = new HttpClient(handler);
+
+        http.BaseAddress = new Uri("http://jellyfin.test/");
+
+        IJellyfinClient client = new JellyfinClient(http);
+
+        string testId = "563f76c7f3da4ad1b0dadshajldbsad7e279qwnjdd2c";
+
+        await client.RenameUserAsync(testId, "Testuser");
+
+        string requestUrl = handler.LastRequest!.RequestUri!.ToString();
+        Assert.Equal($"{http.BaseAddress}Users?userId={testId}", requestUrl);
+
+        string requestBody = handler.LastRequestBody!;
+        Assert.Contains("""
+                        "name":"Testuser"
+                        """, requestBody, StringComparison.OrdinalIgnoreCase);
+    }
+
 }
